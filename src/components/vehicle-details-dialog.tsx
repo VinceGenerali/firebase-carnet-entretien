@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ChevronRight, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import Image from 'next/image';
 
 import type { Vehicle } from '@/lib/types';
@@ -15,15 +15,15 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Button } from './ui/button';
 import { VehicleDetails } from './vehicle-details';
 import placeholderData from '@/lib/placeholder-images.json';
 
 interface VehicleDetailsDialogProps {
   vehicle: Vehicle;
+  children: React.ReactNode;
 }
 
-export function VehicleDetailsDialog({ vehicle }: VehicleDetailsDialogProps) {
+export function VehicleDetailsDialog({ vehicle, children }: VehicleDetailsDialogProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [aiContent, setAiContent] = useState<MaintenanceTipsOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -44,9 +44,7 @@ export function VehicleDetailsDialog({ vehicle }: VehicleDetailsDialogProps) {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="sm" className="flex items-center">
-          Voir les détails <ChevronRight className="h-4 w-4 ml-1" />
-        </Button>
+        {children}
       </DialogTrigger>
       <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col">
          <DialogHeader className="p-0">
