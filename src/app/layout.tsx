@@ -27,8 +27,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [showSplash, setShowSplash] = useState(true);
-  const [contentVisible, setContentVisible] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     // Définir les métadonnées dynamiquement côté client
@@ -44,17 +43,11 @@ export default function RootLayout({
     }
     
     const timer = setTimeout(() => {
-      setShowSplash(false);
+      setLoading(false);
     }, 4000);
 
     return () => clearTimeout(timer);
   }, []);
-  
-  const onAnimationEnd = () => {
-    if (!showSplash) {
-      setContentVisible(true);
-    }
-  };
 
   return (
     <html lang="fr" suppressHydrationWarning>
@@ -73,16 +66,11 @@ export default function RootLayout({
         )}
       >
         <AppProvider>
-           <div onAnimationEnd={onAnimationEnd}>
-             <SplashScreen isVisible={showSplash} />
-          </div>
-
-          {contentVisible && (
-            <div className={cn('relative flex min-h-screen flex-col', contentVisible ? 'fade-in' : 'opacity-0')}>
+          <SplashScreen isVisible={loading} />
+            <div className={cn('relative flex min-h-screen flex-col', !loading ? 'fade-in' : 'opacity-0')}>
               <Header />
               <main className="flex-1">{children}</main>
             </div>
-          )}
           <Toaster />
         </AppProvider>
       </body>
