@@ -12,6 +12,7 @@ import {
   SheetTrigger,
   SheetClose,
 } from '@/components/ui/sheet';
+import { GeneraliLogo } from './generali-logo';
 
 const navItems = [
   { href: '/', label: 'Mes Véhicules', icon: Car },
@@ -29,9 +30,9 @@ export function Header() {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center space-x-4">
             <Link href="/" className="flex items-center space-x-2">
-              <Wrench className="w-7 h-7 text-primary" />
+              <GeneraliLogo className="h-6 text-primary" />
               <span className="text-xl font-bold tracking-tight font-headline">
-                Gestionnaire MyRide
+                AutoConnect
               </span>
             </Link>
           </div>
@@ -39,14 +40,13 @@ export function Header() {
             {navItems.map((item) => (
               <Button
                 key={item.href}
-                variant={pathname === item.href ? 'secondary' : 'ghost'}
+                variant={'ghost'}
                 asChild
                 className={cn(
-                  'transition-colors duration-200 rounded-full px-4 py-2',
-                  {
-                    'text-primary-foreground bg-primary hover:bg-primary/90':
-                      pathname === item.href,
-                  }
+                  'transition-colors duration-200 rounded-md px-4 py-2 text-sm font-medium',
+                  pathname === item.href
+                    ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                    : 'hover:bg-accent'
                 )}
               >
                 <Link href={item.href} className="flex items-center space-x-2">
@@ -67,9 +67,9 @@ export function Header() {
               <SheetContent side="left">
                 <div className="flex flex-col space-y-4">
                   <Link href="/" className="flex items-center space-x-2">
-                     <Wrench className="w-7 h-7 text-primary" />
+                     <GeneraliLogo className="h-7 text-primary" />
                     <span className="text-xl font-bold tracking-tight font-headline">
-                      Gestionnaire MyRide
+                      AutoConnect
                     </span>
                   </Link>
                   <nav className="flex flex-col space-y-2 pt-4">

@@ -13,7 +13,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 1 78.4% 42.2%;
+    --primary: 359 75% 43%;
     --primary-foreground: 210 40% 98%;
 
     --secondary: 0 0% 39.2%;
@@ -30,7 +30,7 @@
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 1 78.4% 42.2%;
+    --ring: 359 75% 43%;
 
     --radius: 0.5rem;
   }
@@ -45,7 +45,7 @@
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 1 78.4% 42.2%;
+    --primary: 359 75% 43%;
     --primary-foreground: 210 40% 98%;
 
     --secondary: 0 0% 39.2%;
@@ -62,7 +62,7 @@
 
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 1 78.4% 42.2%;
+    --ring: 359 75% 43%;
   }
 }
 
@@ -72,5 +72,22 @@
   }
   body {
     @apply bg-muted text-foreground font-body;
+  }
+}
+
+@layer utilities {
+  .fade-in {
+    animation: fadeIn 0.5s ease-in-out forwards;
+  }
+  .fade-out {
+    animation: fadeOut 0.5s ease-in-out forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
   }
 }
