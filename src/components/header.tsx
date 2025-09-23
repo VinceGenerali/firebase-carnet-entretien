@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Car, Bell, History, Wrench } from 'lucide-react';
+import { Car, Bell, History, Wrench, Map } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,7 @@ const navItems = [
   { href: '/', label: 'Mes Véhicules', icon: Car },
   { href: '/notifications', label: 'Notifications', icon: Bell },
   { href: '/history', label: 'Historique', icon: History },
+  { href: '/nearby-garages', label: 'Garages à proximité', icon: Map },
 ];
 
 export function Header() {
