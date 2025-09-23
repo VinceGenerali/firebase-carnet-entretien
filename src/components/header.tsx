@@ -30,8 +30,8 @@ export function Header() {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center space-x-4">
             <Link href="/" className="flex items-center space-x-2">
-              <GeneraliLogo className="h-6 text-primary" />
-              <span className="text-xl font-bold tracking-tight font-headline">
+              <GeneraliLogo className="h-6" />
+              <span className="text-xl font-bold tracking-tight font-headline text-primary">
                 AutoConnect
               </span>
             </Link>
@@ -45,7 +45,7 @@ export function Header() {
                 className={cn(
                   'transition-colors duration-200 rounded-md px-4 py-2 text-sm font-medium',
                   pathname === item.href
-                    ? 'bg-primary text-primary-foreground hover:bg-primary/90'
+                    ? 'bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground'
                     : 'hover:bg-accent'
                 )}
               >
