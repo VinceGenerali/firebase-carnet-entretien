@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Car, Bell, History, Wrench, Map, Menu } from 'lucide-react';
+import { Car, Bell, History, Map, Menu } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -30,7 +30,7 @@ export function Header() {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center space-x-4">
             <Link href="/" className="flex items-center space-x-2">
-              <GeneraliLogo className="h-6" />
+              <GeneraliLogo className="h-6 text-primary" />
               <span className="text-xl font-bold tracking-tight font-headline text-primary">
                 AutoConnect
               </span>

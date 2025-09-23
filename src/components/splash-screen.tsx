@@ -1,6 +1,6 @@
 'use client';
 
-import { GeneraliLogo } from './generali-logo';
+import { GeneraliLogoSplash } from './generali-logo';
 import { cn } from '@/lib/utils';
 
 interface SplashScreenProps {
@@ -15,7 +15,7 @@ export function SplashScreen({ isVisible }: SplashScreenProps) {
         isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
       )}
     >
-      <GeneraliLogo className="w-48 text-white" />
+      <GeneraliLogoSplash className="w-48 text-white" />
     </div>
   );
 }
