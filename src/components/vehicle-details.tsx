@@ -7,10 +7,11 @@ import { MaintenanceList } from './maintenance-list';
 import { AddMaintenanceDialog } from './add-maintenance-dialog';
 import { DocumentList } from './document-list';
 import { AiTipsCard } from './ai-tips-card';
+import type { MaintenanceTipsOutput } from '@/ai/flows/ai-powered-maintenance-tips';
 
 interface VehicleDetailsProps {
   vehicle: Vehicle;
-  aiContent: { tips: string; news: string };
+  aiContent: MaintenanceTipsOutput | null;
 }
 
 export function VehicleDetails({ vehicle, aiContent }: VehicleDetailsProps) {
@@ -42,7 +43,13 @@ export function VehicleDetails({ vehicle, aiContent }: VehicleDetailsProps) {
         <DocumentList tasks={tasks} />
       </TabsContent>
       <TabsContent value="ai-tips" className="space-y-4">
-        <AiTipsCard tips={aiContent.tips} news={aiContent.news} />
+        {aiContent ? (
+            <AiTipsCard tips={aiContent.tips} news={aiContent.news} />
+        ) : (
+            <div className="text-center py-10 border border-dashed rounded-lg">
+                <p className="text-muted-foreground">Chargement des conseils IA...</p>
+            </div>
+        )}
       </TabsContent>
     </Tabs>
   );

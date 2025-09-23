@@ -8,10 +8,18 @@ import { MOCK_VEHICLES } from '@/lib/mock-data';
 import placeholderData from '@/lib/placeholder-images.json';
 import { getAiTips } from '@/lib/actions';
 import { VehicleDetails } from '@/components/vehicle-details';
+import type { Vehicle } from '@/lib/types';
 
 // Cette fonction simule la récupération de données d'une base de données.
-async function getVehicleById(id: string) {
-  return MOCK_VEHICLES.find((v) => v.id === id);
+async function getVehicleById(id: string) : Promise<Vehicle | undefined> {
+  // In a real app, this would be a database call.
+  // We'll check our mock data, but a real implementation would fetch from a persistent data source.
+  const vehicle = MOCK_VEHICLES.find((v) => v.id === id);
+  if (vehicle) return vehicle;
+
+  // The context is not available on the server, so we can't check dynamically added vehicles here.
+  // This page will only work for the initial mock vehicles.
+  return undefined;
 }
 
 export default async function VehicleDetailPage({ params }: { params: { id: string } }) {
