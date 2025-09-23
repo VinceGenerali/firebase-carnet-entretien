@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Bell, Wrench, Calendar, Gauge, Check, Clock, AlertTriangle } from 'lucide-react';
 import { format } from 'date-fns';
@@ -9,6 +10,7 @@ import { useAppContext } from '@/context/app-context';
 import type { MaintenanceTask, MaintenanceStatus, Vehicle } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
 
 const statusConfig: Record<MaintenanceStatus, { icon: React.ElementType, color: string }> = {
     'Completed': { icon: Check, color: 'text-green-500' },
@@ -19,6 +21,23 @@ const statusConfig: Record<MaintenanceStatus, { icon: React.ElementType, color: 
 
 export default function NotificationsPage() {
   const { maintenanceTasks, vehicles, updateTaskStatus, getTaskName } = useAppContext();
+  const { toast } = useToast();
+  const [isPushEnabled, setIsPushEnabled] = useState(false);
+  const [isPushLoading, setIsPushLoading] = useState(true);
+
+  useEffect(() => {
+    // Vérifier si les notifications sont déjà activées au chargement
+    if ('serviceWorker' in navigator && 'PushManager' in window) {
+      navigator.serviceWorker.ready.then(registration => {
+        registration.pushManager.getSubscription().then(subscription => {
+          setIsPushEnabled(!!subscription);
+          setIsPushLoading(false);
+        });
+      });
+    } else {
+        setIsPushLoading(false);
+    }
+  }, []);
 
   const notifications = maintenanceTasks
     .filter(task => task.status === 'Upcoming' || task.status === 'Overdue')
@@ -28,10 +47,65 @@ export default function NotificationsPage() {
     const task = maintenanceTasks.find(t => t.id === taskId);
     return vehicles.find(v => v.id === task?.vehicleId);
   };
+  
+  const handleEnablePush = async () => {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+        toast({
+            variant: 'destructive',
+            title: 'Notifications Push non supportées',
+            description: 'Votre navigateur ne supporte pas les notifications push.',
+        });
+        return;
+    }
+
+    try {
+        const registration = await navigator.serviceWorker.register('/sw.js');
+        const permission = await Notification.requestPermission();
+        
+        if (permission !== 'granted') {
+            toast({
+                variant: 'destructive',
+                title: 'Permission refusée',
+                description: "Vous n'avez pas autorisé les notifications.",
+            });
+            return;
+        }
+
+        const subscription = await registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY, // Vous devrez générer et ajouter cette clé
+        });
+        
+        console.log('Push Subscription: ', JSON.stringify(subscription));
+
+        // TODO: Envoyez l'objet 'subscription' à votre serveur
+        
+        setIsPushEnabled(true);
+        toast({
+            title: 'Notifications activées !',
+            description: 'Vous recevrez désormais des rappels pour vos entretiens.',
+        });
+    } catch (error) {
+        console.error('Erreur lors de l\'activation des notifications push:', error);
+        toast({
+            variant: 'destructive',
+            title: 'Erreur',
+            description: "Impossible d'activer les notifications push.",
+        });
+    }
+  };
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold font-headline mb-6">Notifications</h1>
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-3xl font-bold font-headline">Notifications</h1>
+         {!isPushLoading && (
+          <Button onClick={handleEnablePush} disabled={isPushEnabled}>
+              <Bell className="mr-2 h-4 w-4" />
+              {isPushEnabled ? 'Notifications activées' : 'Activer les notifications push'}
+          </Button>
+         )}
+      </div>
       
       {notifications.length > 0 ? (
         <div className="space-y-4 max-w-3xl mx-auto">
