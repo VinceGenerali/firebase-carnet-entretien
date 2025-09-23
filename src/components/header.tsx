@@ -2,10 +2,16 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Car, Bell, History, Wrench, Map } from 'lucide-react';
+import { Car, Bell, History, Wrench, Map, Menu } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetClose,
+} from '@/components/ui/sheet';
 
 const navItems = [
   { href: '/', label: 'Mes Véhicules', icon: Car },
@@ -29,17 +35,18 @@ export function Header() {
               </span>
             </Link>
           </div>
-          <nav className="hidden md:flex items-center space-x-2 bg-muted p-1 rounded-lg">
+          <nav className="hidden md:flex items-center space-x-1">
             {navItems.map((item) => (
               <Button
                 key={item.href}
-                variant={pathname === item.href ? 'default' : 'ghost'}
+                variant={pathname === item.href ? 'secondary' : 'ghost'}
                 asChild
                 className={cn(
-                  'transition-colors duration-200',
-                  pathname === item.href
-                    ? 'bg-primary text-primary-foreground hover:bg-primary/90'
-                    : 'hover:bg-background/80'
+                  'transition-colors duration-200 rounded-full px-4 py-2',
+                  {
+                    'text-primary-foreground bg-primary hover:bg-primary/90':
+                      pathname === item.href,
+                  }
                 )}
               >
                 <Link href={item.href} className="flex items-center space-x-2">
@@ -50,7 +57,42 @@ export function Header() {
             ))}
           </nav>
           <div className="md:hidden">
-            {/* Le menu mobile pourrait être implémenté ici avec un composant Sheet */}
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon">
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Ouvrir le menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left">
+                <div className="flex flex-col space-y-4">
+                  <Link href="/" className="flex items-center space-x-2">
+                     <Wrench className="w-7 h-7 text-primary" />
+                    <span className="text-xl font-bold tracking-tight font-headline">
+                      Gestionnaire MyRide
+                    </span>
+                  </Link>
+                  <nav className="flex flex-col space-y-2 pt-4">
+                    {navItems.map((item) => (
+                       <SheetClose asChild key={item.href}>
+                         <Link
+                          href={item.href}
+                          className={cn(
+                            'flex items-center space-x-3 p-2 rounded-lg',
+                            pathname === item.href
+                              ? 'bg-primary text-primary-foreground'
+                              : 'hover:bg-muted'
+                          )}
+                        >
+                          <item.icon className="w-5 h-5" />
+                          <span className="font-medium">{item.label}</span>
+                        </Link>
+                       </SheetClose>
+                    ))}
+                  </nav>
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
       </div>
