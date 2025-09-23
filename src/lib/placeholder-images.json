@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "red-sports-car",
+      "description": "A red sports car parked in a futuristic garage.",
+      "imageUrl": "https://images.unsplash.com/photo-1574805094374-5e1ec7a92c8d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyZWQlMjBjYXJ8ZW58MHx8fHwxNzU4NTkyNjI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "red car"
+    },
+    {
+      "id": "blue-sedan",
+      "description": "A modern blue sedan on a city street at night.",
+      "imageUrl": "https://images.unsplash.com/photo-1664220209814-49e36f4a98aa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxibHVlJTIwc2VkYW58ZW58MHx8fHwxNzU4NTg3MTI1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "blue sedan"
+    },
+    {
+      "id": "white-suv",
+      "description": "A white SUV driving on a mountain road.",
+      "imageUrl": "https://images.unsplash.com/photo-1649296303096-38245976e01e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3aGl0ZSUyMHN1dnxlbnwwfHx8fDE3NTg1OTkzNzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "white suv"
+    },
+    {
+      "id": "black-truck",
+      "description": "A black pickup truck on a dirt road.",
+      "imageUrl": "https://images.unsplash.com/photo-1727754935202-009049371b68?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxibGFjayUyMHRydWNrfGVufDB8fHx8MTc1ODYxODc5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "black truck"
+    },
+    {
+      "id": "default-vehicle",
+      "description": "A generic car silhouette.",
+      "imageUrl": "https://images.unsplash.com/photo-1485291571150-772bcfc10da5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXIlMjBzaWxob3VldHRlfGVufDB8fHx8MTc1ODYxODc5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car silhouette"
+    }
+  ]
 }
