@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { Bell, Wrench, Calendar, Gauge, Check, Clock, AlertTriangle } from 'lucide-react';
+import { format } from 'date-fns';
+import { fr } from 'date-fns/locale';
 
 import { useAppContext } from '@/context/app-context';
 import type { MaintenanceTask, MaintenanceStatus, Vehicle } from '@/lib/types';
@@ -16,7 +18,7 @@ const statusConfig: Record<MaintenanceStatus, { icon: React.ElementType, color: 
 
 
 export default function NotificationsPage() {
-  const { maintenanceTasks, vehicles, updateTaskStatus } = useAppContext();
+  const { maintenanceTasks, vehicles, updateTaskStatus, getTaskName } = useAppContext();
 
   const notifications = maintenanceTasks
     .filter(task => task.status === 'Upcoming' || task.status === 'Overdue')
@@ -43,23 +45,23 @@ export default function NotificationsPage() {
                         <div>
                             <CardTitle className="flex items-center gap-2 text-xl">
                                 <StatusIcon className={`w-5 h-5 ${statusConfig[task.status].color}`} />
-                                {task.taskName === 'Custom' ? task.customTaskName : task.taskName}
+                                {getTaskName(task)}
                             </CardTitle>
                              {vehicle && (
                                  <CardDescription className="mt-1">
-                                    For <Link href={`/vehicles/${vehicle.id}`} className="font-semibold text-primary hover:underline">{vehicle.nickname}</Link>
+                                    Pour <Link href={`/vehicles/${vehicle.id}`} className="font-semibold text-primary hover:underline">{vehicle.nickname}</Link>
                                  </CardDescription>
                              )}
                         </div>
-                        <span className="text-sm text-muted-foreground flex items-center gap-1.5"><Calendar className="w-4 h-4" /> {new Date(task.date).toLocaleDateString()}</span>
+                        <span className="text-sm text-muted-foreground flex items-center gap-1.5"><Calendar className="w-4 h-4" /> {format(new Date(task.date), 'dd MMM yyyy', { locale: fr })}</span>
                     </div>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground mb-3">{task.serviceDescription}</p>
                    <div className="flex items-center justify-between text-sm text-muted-foreground border-t pt-3">
-                        <span className="flex items-center gap-1.5"><Gauge className="w-4 h-4" /> Due at {task.mileage.toLocaleString()} miles</span>
+                        <span className="flex items-center gap-1.5"><Gauge className="w-4 h-4" /> Prévu à {task.mileage.toLocaleString('fr-FR')} km</span>
                         <Button size="sm" onClick={() => updateTaskStatus(task.id, 'Completed')}>
-                            <Check className="mr-2 h-4 w-4" /> Mark as Completed
+                            <Check className="mr-2 h-4 w-4" /> Marquer comme terminée
                         </Button>
                     </div>
                 </CardContent>
@@ -74,8 +76,8 @@ export default function NotificationsPage() {
                     <Bell className="h-10 w-10 text-primary" />
                 </div>
             </div>
-          <h2 className="text-xl font-semibold mb-2">All Clear!</h2>
-          <p className="text-muted-foreground">You have no pending maintenance notifications.</p>
+          <h2 className="text-xl font-semibold mb-2">Tout est clair !</h2>
+          <p className="text-muted-foreground">Vous n'avez aucune notification d'entretien en attente.</p>
         </div>
       )}
     </div>

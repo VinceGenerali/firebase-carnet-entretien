@@ -4,12 +4,14 @@ import type { ReactNode } from 'react';
 import { createContext, useContext, useState } from 'react';
 import type { Vehicle, MaintenanceTask } from '@/lib/types';
 import { MOCK_VEHICLES, MOCK_MAINTENANCE_TASKS } from '@/lib/mock-data';
+import { TASK_NAMES } from '@/lib/types';
 
 interface AppContextType {
   vehicles: Vehicle[];
   maintenanceTasks: MaintenanceTask[];
   getVehicleById: (id: string) => Vehicle | undefined;
   getTasksByVehicleId: (vehicleId: string) => MaintenanceTask[];
+  getTaskName: (task: MaintenanceTask) => string;
   addVehicle: (vehicleData: Omit<Vehicle, 'id'>) => void;
   addMaintenanceTask: (taskData: Omit<MaintenanceTask, 'id'>) => void;
   updateTaskStatus: (taskId: string, status: MaintenanceTask['status']) => void;
@@ -23,9 +25,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const addVehicle = (vehicleData: Omit<Vehicle, 'id'>) => {
     if (vehicles.length >= 4) {
-        // In a real app, you'd use the toaster to show an error.
-        console.error("Cannot add more than 4 vehicles.");
-        alert("You have reached the maximum of 4 vehicles.");
+        // Dans une vraie application, vous utiliseriez le toaster pour afficher une erreur.
+        console.error("Impossible d'ajouter plus de 4 véhicules.");
+        alert("Vous avez atteint le maximum de 4 véhicules.");
         return;
     }
     const newVehicle: Vehicle = {
@@ -51,6 +53,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return maintenanceTasks.filter((task) => task.vehicleId === vehicleId);
   };
 
+  const getTaskName = (task: MaintenanceTask) => {
+    if (task.taskName === 'Custom') {
+      return task.customTaskName || 'Tâche personnalisée';
+    }
+    return TASK_NAMES[task.taskName];
+  }
+
   const updateTaskStatus = (taskId: string, status: MaintenanceTask['status']) => {
     setMaintenanceTasks(prevTasks =>
       prevTasks.map(task =>
@@ -64,6 +73,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     maintenanceTasks,
     getVehicleById,
     getTasksByVehicleId,
+    getTaskName,
     addVehicle,
     addMaintenanceTask,
     updateTaskStatus

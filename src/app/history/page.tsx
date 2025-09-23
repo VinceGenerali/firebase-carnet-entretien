@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { History, Wrench, Calendar, Gauge } from 'lucide-react';
+import { format } from 'date-fns';
+import { fr } from 'date-fns/locale';
 
 import { useAppContext } from '@/context/app-context';
 import type { Vehicle } from '@/lib/types';
@@ -13,7 +15,7 @@ import {
 } from '@/components/ui/accordion';
 
 export default function HistoryPage() {
-  const { maintenanceTasks, vehicles } = useAppContext();
+  const { maintenanceTasks, vehicles, getTaskName } = useAppContext();
 
   const completedTasks = maintenanceTasks
     .filter(task => task.status === 'Completed')
@@ -37,7 +39,7 @@ export default function HistoryPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold font-headline mb-6">Maintenance History</h1>
+      <h1 className="text-3xl font-bold font-headline mb-6">Historique d'entretien</h1>
       
       {vehicleHistories.length > 0 ? (
         <Accordion type="multiple" defaultValue={vehicleHistories.map(vh => vh.vehicle.id)} className="w-full max-w-4xl mx-auto space-y-4">
@@ -53,15 +55,15 @@ export default function HistoryPage() {
                       <div className="flex justify-between items-center">
                         <p className="font-semibold flex items-center gap-2">
                           <Wrench className="w-4 h-4 text-primary" />
-                          {task.taskName === 'Custom' ? task.customTaskName : task.taskName}
+                          {getTaskName(task)}
                         </p>
                         <span className="text-sm text-muted-foreground flex items-center gap-1.5">
-                          <Calendar className="w-4 h-4" /> {new Date(task.date).toLocaleDateString()}
+                          <Calendar className="w-4 h-4" /> {format(new Date(task.date), 'dd MMM yyyy', { locale: fr })}
                         </span>
                       </div>
                       <p className="text-sm text-muted-foreground mt-1 ml-6">{task.serviceDescription}</p>
                        <p className="text-sm text-muted-foreground mt-1 ml-6 flex items-center gap-1.5">
-                          <Gauge className="w-4 h-4" /> {task.mileage.toLocaleString()} miles
+                          <Gauge className="w-4 h-4" /> {task.mileage.toLocaleString('fr-FR')} km
                         </p>
                     </div>
                   ))}
@@ -77,8 +79,8 @@ export default function HistoryPage() {
                     <History className="h-10 w-10 text-primary" />
                 </div>
             </div>
-          <h2 className="text-xl font-semibold mb-2">No History Yet</h2>
-          <p className="text-muted-foreground">Completed maintenance tasks will appear here.</p>
+          <h2 className="text-xl font-semibold mb-2">Aucun historique pour le moment</h2>
+          <p className="text-muted-foreground">Les tâches d'entretien terminées apparaîtront ici.</p>
         </div>
       )}
     </div>

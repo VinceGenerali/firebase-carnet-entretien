@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { PlusCircle, Calendar as CalendarIcon } from 'lucide-react';
 import { format } from 'date-fns';
+import { fr } from 'date-fns/locale';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -43,16 +44,16 @@ import type { MaintenanceTask } from '@/lib/types';
 const maintenanceSchema = z.object({
   taskName: z.enum(['Inspection', 'Oil Change', 'Tire Replacement', 'A/C Recharge', 'Custom']),
   customTaskName: z.string().optional(),
-  serviceDescription: z.string().min(1, 'Description is required.'),
-  mileage: z.coerce.number().min(0, 'Mileage must be a positive number.'),
-  date: z.date({ required_error: 'A date is required.' }),
+  serviceDescription: z.string().min(1, 'La description est requise.'),
+  mileage: z.coerce.number().min(0, 'Le kilométrage doit être un nombre positif.'),
+  date: z.date({ required_error: 'Une date est requise.' }),
 }).refine(data => {
     if (data.taskName === 'Custom') {
         return !!data.customTaskName && data.customTaskName.length > 0;
     }
     return true;
 }, {
-    message: 'Custom task name is required.',
+    message: 'Le nom de la tâche personnalisée est requis.',
     path: ['customTaskName'],
 });
 
@@ -91,29 +92,29 @@ export function AddMaintenanceDialog({ vehicleId }: AddMaintenanceDialogProps) {
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         <Button>
-          <PlusCircle className="mr-2 h-4 w-4" /> Add Task
+          <PlusCircle className="mr-2 h-4 w-4" /> Ajouter une tâche
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Add Maintenance Task</DialogTitle>
+          <DialogTitle>Ajouter une tâche d'entretien</DialogTitle>
           <DialogDescription>
-            Log a new maintenance task or schedule a future reminder.
+            Enregistrez une nouvelle tâche d'entretien ou programmez un futur rappel.
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
             <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
                 <FormField control={form.control} name="taskName" render={({ field }) => (
                     <FormItem>
-                        <FormLabel>Task Type</FormLabel>
+                        <FormLabel>Type de tâche</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl><SelectTrigger><SelectValue placeholder="Select a task type" /></SelectTrigger></FormControl>
+                            <FormControl><SelectTrigger><SelectValue placeholder="Sélectionnez un type de tâche" /></SelectTrigger></FormControl>
                             <SelectContent>
-                                <SelectItem value="Oil Change">Oil Change</SelectItem>
-                                <SelectItem value="Tire Replacement">Tire Replacement</SelectItem>
-                                <SelectItem value="Inspection">Inspection</SelectItem>
-                                <SelectItem value="A/C Recharge">A/C Recharge</SelectItem>
-                                <SelectItem value="Custom">Custom</SelectItem>
+                                <SelectItem value="Oil Change">Vidange d'huile</SelectItem>
+                                <SelectItem value="Tire Replacement">Remplacement des pneus</SelectItem>
+                                <SelectItem value="Inspection">Contrôle technique</SelectItem>
+                                <SelectItem value="A/C Recharge">Recharge de climatisation</SelectItem>
+                                <SelectItem value="Custom">Personnalisé</SelectItem>
                             </SelectContent>
                         </Select>
                         <FormMessage />
@@ -123,8 +124,8 @@ export function AddMaintenanceDialog({ vehicleId }: AddMaintenanceDialogProps) {
                 {taskName === 'Custom' && (
                     <FormField control={form.control} name="customTaskName" render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Custom Task Name</FormLabel>
-                            <FormControl><Input placeholder="e.g., Brake Pad Replacement" {...field} /></FormControl>
+                            <FormLabel>Nom de la tâche personnalisée</FormLabel>
+                            <FormControl><Input placeholder="ex: Remplacement des plaquettes de frein" {...field} /></FormControl>
                             <FormMessage />
                         </FormItem>
                     )} />
@@ -133,7 +134,7 @@ export function AddMaintenanceDialog({ vehicleId }: AddMaintenanceDialogProps) {
                 <FormField control={form.control} name="serviceDescription" render={({ field }) => (
                     <FormItem>
                         <FormLabel>Description</FormLabel>
-                        <FormControl><Textarea placeholder="Describe the service..." {...field} /></FormControl>
+                        <FormControl><Textarea placeholder="Décrivez le service..." {...field} /></FormControl>
                         <FormMessage />
                     </FormItem>
                 )} />
@@ -141,8 +142,8 @@ export function AddMaintenanceDialog({ vehicleId }: AddMaintenanceDialogProps) {
                 <div className="grid grid-cols-2 gap-4">
                     <FormField control={form.control} name="mileage" render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Mileage</FormLabel>
-                            <FormControl><Input type="number" placeholder="e.g., 25000" {...field} /></FormControl>
+                            <FormLabel>Kilométrage</FormLabel>
+                            <FormControl><Input type="number" placeholder="ex: 25000" {...field} /></FormControl>
                             <FormMessage />
                         </FormItem>
                     )} />
@@ -153,13 +154,13 @@ export function AddMaintenanceDialog({ vehicleId }: AddMaintenanceDialogProps) {
                                 <PopoverTrigger asChild>
                                     <FormControl>
                                         <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
-                                            {field.value ? format(field.value, 'PPP') : <span>Pick a date</span>}
+                                            {field.value ? format(field.value, 'PPP', { locale: fr }) : <span>Choisissez une date</span>}
                                             <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                                         </Button>
                                     </FormControl>
                                 </PopoverTrigger>
                                 <PopoverContent className="w-auto p-0" align="start">
-                                    <Calendar mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date > new Date() || date < new Date('1900-01-01')} initialFocus />
+                                    <Calendar locale={fr} mode="single" selected={field.value} onSelect={field.onChange} disabled={(date) => date > new Date() || date < new Date('1900-01-01')} initialFocus />
                                 </PopoverContent>
                             </Popover>
                             <FormMessage />
@@ -168,8 +169,8 @@ export function AddMaintenanceDialog({ vehicleId }: AddMaintenanceDialogProps) {
                 </div>
                 
                 <DialogFooter className="pt-4">
-                    <Button type="button" variant="outline" onClick={() => setIsOpen(false)}>Cancel</Button>
-                    <Button type="submit">Save Task</Button>
+                    <Button type="button" variant="outline" onClick={() => setIsOpen(false)}>Annuler</Button>
+                    <Button type="submit">Enregistrer la tâche</Button>
                 </DialogFooter>
             </form>
         </Form>

@@ -11,7 +11,7 @@ export default function MyVehiclesPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold font-headline">My Vehicles</h1>
+        <h1 className="text-3xl font-bold font-headline">Mes Véhicules</h1>
         <AddVehicleDialog />
       </div>
 
@@ -28,9 +28,9 @@ export default function MyVehiclesPage() {
                     <Car className="h-10 w-10 text-primary" />
                 </div>
             </div>
-          <h2 className="text-xl font-semibold mb-2">No Vehicles Yet</h2>
+          <h2 className="text-xl font-semibold mb-2">Aucun véhicule pour l'instant</h2>
           <p className="text-muted-foreground mb-4">
-            Add your first vehicle to start managing your maintenance.
+            Ajoutez votre premier véhicule pour commencer à gérer son entretien.
           </p>
           <AddVehicleDialog />
         </div>

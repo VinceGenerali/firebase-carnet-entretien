@@ -8,9 +8,9 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
 const navItems = [
-  { href: '/', label: 'My Vehicles', icon: Car },
+  { href: '/', label: 'Mes Véhicules', icon: Car },
   { href: '/notifications', label: 'Notifications', icon: Bell },
-  { href: '/history', label: 'History', icon: History },
+  { href: '/history', label: 'Historique', icon: History },
 ];
 
 export function Header() {
@@ -24,7 +24,7 @@ export function Header() {
             <Link href="/" className="flex items-center space-x-2">
               <Wrench className="w-7 h-7 text-primary" />
               <span className="text-xl font-bold tracking-tight font-headline">
-                MyRide Manager
+                Gestionnaire MyRide
               </span>
             </Link>
           </div>
@@ -49,7 +49,7 @@ export function Header() {
             ))}
           </nav>
           <div className="md:hidden">
-            {/* Mobile menu could be implemented here with a Sheet component */}
+            {/* Le menu mobile pourrait être implémenté ici avec un composant Sheet */}
           </div>
         </div>
       </div>

@@ -1,25 +1,25 @@
 'use server';
 
 /**
- * @fileOverview AI-powered maintenance tips flow. This flow takes a vehicle model as input and returns AI-curated
- * maintenance tips and relevant news.
+ * @fileOverview Flux de conseils d'entretien alimenté par l'IA. Ce flux prend un modèle de véhicule en entrée et renvoie
+ * des conseils d'entretien et des actualités pertinentes sélectionnés par l'IA.
  *
- * - getMaintenanceTips - A function that handles the retrieval of maintenance tips and news.
- * - MaintenanceTipsInput - The input type for the getMaintenanceTips function.
- * - MaintenanceTipsOutput - The return type for the getMaintenanceTips function.
+ * - getMaintenanceTips - Une fonction qui gère la récupération des conseils d'entretien et des actualités.
+ * - MaintenanceTipsInput - Le type d'entrée pour la fonction getMaintenanceTips.
+ * - MaintenanceTipsOutput - Le type de retour pour la fonction getMaintenanceTips.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const MaintenanceTipsInputSchema = z.object({
-  vehicleModel: z.string().describe('The model of the vehicle.'),
+  vehicleModel: z.string().describe('Le modèle du véhicule.'),
 });
 export type MaintenanceTipsInput = z.infer<typeof MaintenanceTipsInputSchema>;
 
 const MaintenanceTipsOutputSchema = z.object({
-  tips: z.string().describe('AI-curated maintenance tips for the vehicle.'),
-  news: z.string().describe('Relevant news articles for the vehicle.'),
+  tips: z.string().describe("Conseils d'entretien sélectionnés par l'IA pour le véhicule."),
+  news: z.string().describe('Articles d\'actualités pertinents pour le véhicule.'),
 });
 export type MaintenanceTipsOutput = z.infer<typeof MaintenanceTipsOutputSchema>;
 
@@ -31,14 +31,14 @@ const prompt = ai.definePrompt({
   name: 'maintenanceTipsPrompt',
   input: {schema: MaintenanceTipsInputSchema},
   output: {schema: MaintenanceTipsOutputSchema},
-  prompt: `You are an AI assistant specializing in providing maintenance tips and relevant news for vehicles.
+  prompt: `Vous êtes un assistant IA spécialisé dans la fourniture de conseils d'entretien et d'actualités pertinentes pour les véhicules, en français.
 
-  Based on the vehicle model provided, curate helpful maintenance tips and any relevant news articles.
+  En fonction du modèle de véhicule fourni, sélectionnez des conseils d'entretien utiles et tous les articles d'actualités pertinents.
 
-  Vehicle Model: {{{vehicleModel}}}
+  Modèle de véhicule: {{{vehicleModel}}}
 
-  Tips:
-  News: `,
+  Conseils:
+  Actualités: `,
 });
 
 const maintenanceTipsFlow = ai.defineFlow(

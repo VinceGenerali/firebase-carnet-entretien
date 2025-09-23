@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { FileText, Wrench, Calendar, Gauge, Check, Clock, AlertTriangle } from 'lucide-react';
+import { format } from 'date-fns';
+import { fr } from 'date-fns/locale';
 
 import type { MaintenanceTask, MaintenanceStatus } from '@/lib/types';
 import { Badge } from './ui/badge';
@@ -20,15 +22,15 @@ interface MaintenanceListProps {
   tasks: MaintenanceTask[];
 }
 
-const statusConfig: Record<MaintenanceStatus, { icon: React.ElementType, color: string }> = {
-    'Completed': { icon: Check, color: 'text-green-500' },
-    'Upcoming': { icon: Clock, color: 'text-blue-500' },
-    'Overdue': { icon: AlertTriangle, color: 'text-red-500' },
+const statusConfig: Record<MaintenanceStatus, { icon: React.ElementType, color: string, label: string }> = {
+    'Completed': { icon: Check, color: 'text-green-500', label: 'Terminée' },
+    'Upcoming': { icon: Clock, color: 'text-blue-500', label: 'À venir' },
+    'Overdue': { icon: AlertTriangle, color: 'text-red-500', label: 'En retard' },
 };
 
 export function MaintenanceList({ tasks: initialTasks }: MaintenanceListProps) {
   const [filter, setFilter] = useState<MaintenanceStatus | 'all'>('all');
-  const { updateTaskStatus } = useAppContext();
+  const { updateTaskStatus, getTaskName } = useAppContext();
   
   const filteredTasks = (filter === 'all' ? initialTasks : initialTasks.filter(task => task.status === filter))
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -42,13 +44,13 @@ export function MaintenanceList({ tasks: initialTasks }: MaintenanceListProps) {
       <div className="flex justify-end">
         <Select value={filter} onValueChange={(value: MaintenanceStatus | 'all') => setFilter(value)}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Filter by status" />
+            <SelectValue placeholder="Filtrer par statut" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Statuses</SelectItem>
-            <SelectItem value="Upcoming">Upcoming</SelectItem>
-            <SelectItem value="Overdue">Overdue</SelectItem>
-            <SelectItem value="Completed">Completed</SelectItem>
+            <SelectItem value="all">Tous les statuts</SelectItem>
+            <SelectItem value="Upcoming">À venir</SelectItem>
+            <SelectItem value="Overdue">En retard</SelectItem>
+            <SelectItem value="Completed">Terminée</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -56,7 +58,7 @@ export function MaintenanceList({ tasks: initialTasks }: MaintenanceListProps) {
       {filteredTasks.length > 0 ? (
         <div className="space-y-4">
           {filteredTasks.map(task => {
-            const StatusIcon = statusConfig[task.status].icon;
+            const statusInfo = statusConfig[task.status];
             return (
               <Card key={task.id}>
                 <CardHeader>
@@ -64,25 +66,25 @@ export function MaintenanceList({ tasks: initialTasks }: MaintenanceListProps) {
                     <div>
                       <CardTitle className="flex items-center gap-2">
                         <Wrench className="w-5 h-5 text-primary" />
-                        {task.taskName === 'Custom' ? task.customTaskName : task.taskName}
+                        {getTaskName(task)}
                       </CardTitle>
                       <CardDescription className="mt-1">{task.serviceDescription}</CardDescription>
                     </div>
                     <Badge variant={task.status === 'Overdue' ? 'destructive' : 'secondary'} className="capitalize">
-                      <StatusIcon className={`mr-1.5 h-3.5 w-3.5 ${statusConfig[task.status].color}`} />
-                      {task.status}
+                      <statusInfo.icon className={`mr-1.5 h-3.5 w-3.5 ${statusInfo.color}`} />
+                      {statusInfo.label}
                     </Badge>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="flex items-center justify-between text-sm text-muted-foreground border-t pt-3">
                     <div className="flex items-center gap-4">
-                      <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" /> {new Date(task.date).toLocaleDateString()}</span>
-                      <span className="flex items-center gap-1.5"><Gauge className="w-4 h-4" /> {task.mileage.toLocaleString()} miles</span>
+                      <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" /> {format(new Date(task.date), 'dd MMM yyyy', { locale: fr })}</span>
+                      <span className="flex items-center gap-1.5"><Gauge className="w-4 h-4" /> {task.mileage.toLocaleString('fr-FR')} km</span>
                     </div>
                      {task.status !== 'Completed' && (
                         <Button size="sm" onClick={() => handleStatusChange(task.id, 'Completed')}>
-                            <Check className="mr-2 h-4 w-4" /> Mark as Completed
+                            <Check className="mr-2 h-4 w-4" /> Marquer comme terminée
                         </Button>
                     )}
                   </div>
@@ -107,7 +109,7 @@ export function MaintenanceList({ tasks: initialTasks }: MaintenanceListProps) {
         </div>
       ) : (
         <div className="text-center py-10 bg-background rounded-lg border border-dashed">
-          <p className="text-muted-foreground">No maintenance tasks match the current filter.</p>
+          <p className="text-muted-foreground">Aucune tâche d'entretien ne correspond au filtre actuel.</p>
         </div>
       )}
     </div>

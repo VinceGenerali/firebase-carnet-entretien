@@ -5,6 +5,9 @@ import type { MaintenanceTask } from '@/lib/types';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { useToast } from '@/hooks/use-toast';
+import { useAppContext } from '@/context/app-context';
+import { format } from 'date-fns';
+import { fr } from 'date-fns/locale';
 
 interface DocumentListProps {
   tasks: MaintenanceTask[];
@@ -12,20 +15,21 @@ interface DocumentListProps {
 
 export function DocumentList({ tasks }: DocumentListProps) {
   const { toast } = useToast();
+  const { getTaskName } = useAppContext();
   const allDocuments = tasks.flatMap(task => 
-    task.documents.map(doc => ({ ...doc, taskName: task.taskName, date: task.date }))
+    task.documents.map(doc => ({ ...doc, taskName: getTaskName(task), date: task.date }))
   );
 
   const handleUploadClick = () => {
-    // Simulate file input click
+    // Simuler le clic sur l'entrée de fichier
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = 'image/*,.pdf';
     input.onchange = () => {
-        // In a real app, you would handle the file upload here.
+        // Dans une vraie application, vous géreriez le téléchargement du fichier ici.
         toast({
-            title: "Upload Simulated",
-            description: "In a real application, your file would now be uploaded.",
+            title: "Téléchargement simulé",
+            description: "Dans une application réelle, votre fichier serait maintenant téléchargé.",
         });
     };
     input.click();
@@ -35,11 +39,11 @@ export function DocumentList({ tasks }: DocumentListProps) {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle>Document Hub</CardTitle>
-          <CardDescription>All your invoices and documents in one place.</CardDescription>
+          <CardTitle>Centre de documents</CardTitle>
+          <CardDescription>Toutes vos factures et documents en un seul endroit.</CardDescription>
         </div>
         <Button onClick={handleUploadClick}>
-            <FilePlus className="mr-2 h-4 w-4" /> Upload Document
+            <FilePlus className="mr-2 h-4 w-4" /> Télécharger un document
         </Button>
       </CardHeader>
       <CardContent>
@@ -51,7 +55,7 @@ export function DocumentList({ tasks }: DocumentListProps) {
                     {doc.type === 'pdf' ? <File className="w-6 h-6 text-destructive" /> : <Image className="w-6 h-6 text-primary" />}
                     <div>
                         <a href={doc.url} target="_blank" rel="noopener noreferrer" className="font-medium hover:underline">{doc.name}</a>
-                        <p className="text-sm text-muted-foreground">{doc.taskName} - {new Date(doc.date).toLocaleDateString()}</p>
+                        <p className="text-sm text-muted-foreground">{doc.taskName} - {format(new Date(doc.date), 'dd MMM yyyy', { locale: fr })}</p>
                     </div>
                 </div>
                 <Button variant="ghost" size="icon" asChild>
@@ -64,7 +68,7 @@ export function DocumentList({ tasks }: DocumentListProps) {
           </ul>
         ) : (
           <div className="text-center py-10 border border-dashed rounded-lg">
-            <p className="text-muted-foreground">No documents uploaded yet.</p>
+            <p className="text-muted-foreground">Aucun document téléchargé pour l'instant.</p>
           </div>
         )}
       </CardContent>

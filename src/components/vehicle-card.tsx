@@ -47,7 +47,7 @@ export function VehicleCard({ vehicle }: VehicleCardProps) {
                 </div>
                 <Button variant="ghost" size="sm" asChild>
                     <span className="flex items-center">
-                        View Details <ChevronRight className="h-4 w-4 ml-1" />
+                        Voir les détails <ChevronRight className="h-4 w-4 ml-1" />
                     </span>
                 </Button>
             </div>

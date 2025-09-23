@@ -24,10 +24,10 @@ export function VehicleDetails({ vehicle, aiContent }: VehicleDetailsProps) {
     <Tabs defaultValue="schedule" className="space-y-4">
       <div className="flex justify-between items-center">
         <TabsList>
-          <TabsTrigger value="schedule">Schedule</TabsTrigger>
-          <TabsTrigger value="history">History</TabsTrigger>
+          <TabsTrigger value="schedule">Planning</TabsTrigger>
+          <TabsTrigger value="history">Historique</TabsTrigger>
           <TabsTrigger value="documents">Documents</TabsTrigger>
-          <TabsTrigger value="ai-tips">AI Tips</TabsTrigger>
+          <TabsTrigger value="ai-tips">Conseils IA</TabsTrigger>
         </TabsList>
         <AddMaintenanceDialog vehicleId={vehicle.id} />
       </div>

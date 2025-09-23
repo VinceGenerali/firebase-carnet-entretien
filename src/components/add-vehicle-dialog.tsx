@@ -32,15 +32,15 @@ import type { Vehicle } from '@/lib/types';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 
 const licensePlateSchema = z.object({
-  licensePlate: z.string().min(1, 'License plate is required').max(8),
+  licensePlate: z.string().min(1, 'La plaque d\'immatriculation est requise').max(8),
 });
 
 const manualEntrySchema = z.object({
-  nickname: z.string().min(1, 'Nickname is required'),
-  make: z.string().min(1, 'Make is required'),
-  model: z.string().min(1, 'Model is required'),
-  year: z.coerce.number().min(1900, 'Invalid year').max(new Date().getFullYear() + 1),
-  licensePlate: z.string().min(1, 'License plate is required'),
+  nickname: z.string().min(1, 'Le surnom est requis'),
+  make: z.string().min(1, 'La marque est requise'),
+  model: z.string().min(1, 'Le modèle est requis'),
+  year: z.coerce.number().min(1900, 'Année invalide').max(new Date().getFullYear() + 1),
+  licensePlate: z.string().min(1, 'La plaque d\'immatriculation est requise'),
   imageId: z.string().optional(),
 });
 
@@ -73,11 +73,11 @@ export function AddVehicleDialog() {
         manualForm.reset({ ...result, nickname: '' });
         setStep('found');
       } else {
-        setError('Vehicle not found. Please try again or enter details manually.');
+        setError('Véhicule non trouvé. Veuillez réessayer ou entrer les détails manuellement.');
         manualForm.reset({ ...manualForm.getValues(), licensePlate: values.licensePlate });
       }
     } catch (e) {
-      setError('An error occurred during lookup. Please enter details manually.');
+      setError('Une erreur est survenue lors de la recherche. Veuillez entrer les détails manuellement.');
     } finally {
       setIsLoading(false);
     }
@@ -91,7 +91,7 @@ export function AddVehicleDialog() {
   const handleAddFoundVehicle = () => {
      const nickname = manualForm.getValues('nickname');
     if (!nickname) {
-        manualForm.setError("nickname", { type: "manual", message: "Nickname is required." });
+        manualForm.setError("nickname", { type: "manual", message: "Le surnom est requis." });
         return;
     }
     if(foundVehicle) {
@@ -117,24 +117,24 @@ export function AddVehicleDialog() {
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         <Button disabled={isAddDisabled}>
-          <Car className="mr-2 h-4 w-4" /> Add Vehicle
+          <Car className="mr-2 h-4 w-4" /> Ajouter un véhicule
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]" onInteractOutside={(e) => e.preventDefault()}>
         <DialogHeader>
-          <DialogTitle>Add a New Vehicle</DialogTitle>
+          <DialogTitle>Ajouter un nouveau véhicule</DialogTitle>
           <DialogDescription>
-            {step === 'plate' && 'Enter your license plate to find your vehicle automatically.'}
-            {step === 'found' && 'We found your vehicle! Give it a nickname to add it.'}
-            {step === 'manual' && 'Please provide your vehicle\'s details.'}
+            {step === 'plate' && 'Entrez votre plaque d\'immatriculation pour trouver votre véhicule automatiquement.'}
+            {step === 'found' && 'Nous avons trouvé votre véhicule ! Donnez-lui un surnom pour l\'ajouter.'}
+            {step === 'manual' && 'Veuillez fournir les détails de votre véhicule.'}
           </DialogDescription>
         </DialogHeader>
 
         {isAddDisabled && (
            <Alert variant="destructive">
-            <AlertTitle>Limit Reached</AlertTitle>
+            <AlertTitle>Limite atteinte</AlertTitle>
             <AlertDescription>
-                You have reached the maximum of 4 vehicles. Please remove a vehicle to add a new one.
+                Vous avez atteint le maximum de 4 véhicules. Veuillez supprimer un véhicule pour en ajouter un nouveau.
             </AlertDescription>
            </Alert>
         )}
@@ -147,9 +147,9 @@ export function AddVehicleDialog() {
                 name="licensePlate"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>License Plate</FormLabel>
+                    <FormLabel>Plaque d'immatriculation</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g., FAST1" {...field} />
+                      <Input placeholder="ex: AB-123-CD" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -158,11 +158,11 @@ export function AddVehicleDialog() {
               {error && <p className="text-sm text-destructive">{error}</p>}
               <DialogFooter>
                 <Button type="button" variant="ghost" onClick={() => { setStep('manual'); manualForm.reset({licensePlate: plateForm.getValues('licensePlate')}) }}>
-                  Enter Manually
+                  Saisie manuelle
                 </Button>
                 <Button type="submit" disabled={isLoading}>
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Find Vehicle
+                  Trouver le véhicule
                 </Button>
               </DialogFooter>
             </form>
@@ -178,7 +178,7 @@ export function AddVehicleDialog() {
               {step === 'found' && foundVehicle && (
                  <Alert>
                     <Car className="h-4 w-4" />
-                    <AlertTitle>Vehicle Found!</AlertTitle>
+                    <AlertTitle>Véhicule trouvé !</AlertTitle>
                     <AlertDescription>
                         {foundVehicle.year} {foundVehicle.make} {foundVehicle.model}
                     </AlertDescription>
@@ -190,9 +190,9 @@ export function AddVehicleDialog() {
                 name="nickname"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nickname</FormLabel>
+                    <FormLabel>Surnom</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g., The Red Rocket" {...field} />
+                      <Input placeholder="ex: La Flèche Rouge" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -202,20 +202,20 @@ export function AddVehicleDialog() {
               {step === 'manual' && (
                 <>
                   <div className="grid grid-cols-2 gap-4">
-                    <FormField control={manualForm.control} name="make" render={({ field }) => (<FormItem><FormLabel>Make</FormLabel><FormControl><Input placeholder="e.g., Apex" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={manualForm.control} name="model" render={({ field }) => (<FormItem><FormLabel>Model</FormLabel><FormControl><Input placeholder="e.g., Strive" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={manualForm.control} name="make" render={({ field }) => (<FormItem><FormLabel>Marque</FormLabel><FormControl><Input placeholder="ex: Apex" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={manualForm.control} name="model" render={({ field }) => (<FormItem><FormLabel>Modèle</FormLabel><FormControl><Input placeholder="ex: Strive" {...field} /></FormControl><FormMessage /></FormItem>)} />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
-                    <FormField control={manualForm.control} name="year" render={({ field }) => (<FormItem><FormLabel>Year</FormLabel><FormControl><Input type="number" placeholder="e.g., 2023" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={manualForm.control} name="licensePlate" render={({ field }) => (<FormItem><FormLabel>License Plate</FormLabel><FormControl><Input placeholder="e.g., FAST1" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={manualForm.control} name="year" render={({ field }) => (<FormItem><FormLabel>Année</FormLabel><FormControl><Input type="number" placeholder="ex: 2023" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={manualForm.control} name="licensePlate" render={({ field }) => (<FormItem><FormLabel>Plaque d'immatriculation</FormLabel><FormControl><Input placeholder="ex: AB-123-CD" {...field} /></FormControl><FormMessage /></FormItem>)} />
                   </div>
                 </>
               )}
               
               <DialogFooter>
-                <DialogClose asChild><Button type="button" variant="outline">Cancel</Button></DialogClose>
-                {step === 'manual' && <Button type="submit">Save Vehicle</Button>}
-                {step === 'found' && <Button type="button" onClick={handleAddFoundVehicle}>Add Vehicle</Button>}
+                <DialogClose asChild><Button type="button" variant="outline">Annuler</Button></DialogClose>
+                {step === 'manual' && <Button type="submit">Enregistrer le véhicule</Button>}
+                {step === 'found' && <Button type="button" onClick={handleAddFoundVehicle}>Ajouter le véhicule</Button>}
               </DialogFooter>
             </form>
           </Form>

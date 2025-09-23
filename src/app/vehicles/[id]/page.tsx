@@ -9,7 +9,7 @@ import placeholderData from '@/lib/placeholder-images.json';
 import { getAiTips } from '@/lib/actions';
 import { VehicleDetails } from '@/components/vehicle-details';
 
-// This function simulates fetching data from a database.
+// Cette fonction simule la récupération de données d'une base de données.
 async function getVehicleById(id: string) {
   return MOCK_VEHICLES.find((v) => v.id === id);
 }
@@ -43,7 +43,7 @@ export default async function VehicleDetailPage({ params }: { params: { id: stri
             <Button variant="outline" size="sm" asChild className="bg-black/20 text-white border-white/20 hover:bg-black/50">
                 <Link href="/">
                     <ChevronLeft className="mr-2 h-4 w-4" />
-                    Back to Vehicles
+                    Retour aux véhicules
                 </Link>
             </Button>
         </div>

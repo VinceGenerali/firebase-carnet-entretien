@@ -9,11 +9,21 @@ export type Vehicle = {
 };
 
 export type MaintenanceStatus = 'Upcoming' | 'Overdue' | 'Completed';
+export const TASK_NAMES = {
+  'Inspection': 'Contrôle technique',
+  'Oil Change': "Vidange d'huile",
+  'Tire Replacement': 'Remplacement des pneus',
+  'A/C Recharge': 'Recharge de climatisation',
+  'Custom': 'Personnalisé'
+} as const;
+
+
+export type MaintenanceTaskName = keyof typeof TASK_NAMES;
 
 export type MaintenanceTask = {
   id: string;
   vehicleId: string;
-  taskName: 'Inspection' | 'Oil Change' | 'Tire Replacement' | 'A/C Recharge' | 'Custom';
+  taskName: MaintenanceTaskName;
   customTaskName?: string;
   serviceDescription: string;
   mileage: number;
