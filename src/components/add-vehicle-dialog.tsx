@@ -30,9 +30,10 @@ import { lookupLicensePlate } from '@/lib/actions';
 import { useAppContext } from '@/context/app-context';
 import type { Vehicle } from '@/lib/types';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
+import { InputMask } from './ui/input-mask';
 
 const licensePlateSchema = z.object({
-  licensePlate: z.string().min(1, 'La plaque d\'immatriculation est requise').max(8),
+  licensePlate: z.string().min(9, 'La plaque d\'immatriculation est requise et doit être complète.').max(9, 'La plaque d\'immatriculation est trop longue.'),
 });
 
 const manualEntrySchema = z.object({
@@ -40,7 +41,7 @@ const manualEntrySchema = z.object({
   make: z.string().min(1, 'La marque est requise'),
   model: z.string().min(1, 'Le modèle est requis'),
   year: z.coerce.number().min(1900, 'Année invalide').max(new Date().getFullYear() + 1),
-  licensePlate: z.string().min(1, 'La plaque d\'immatriculation est requise'),
+  licensePlate: z.string().min(9, 'La plaque d\'immatriculation est requise et doit être complète.').max(9, 'La plaque d\'immatriculation est trop longue.'),
   imageId: z.string().optional(),
 });
 
@@ -149,7 +150,11 @@ export function AddVehicleDialog() {
                   <FormItem>
                     <FormLabel>Plaque d'immatriculation</FormLabel>
                     <FormControl>
-                      <Input placeholder="ex: AB-123-CD" {...field} />
+                      <InputMask
+                        mask="XX-NNN-XX"
+                        placeholder="AA-123-BB"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -207,7 +212,19 @@ export function AddVehicleDialog() {
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <FormField control={manualForm.control} name="year" render={({ field }) => (<FormItem><FormLabel>Année</FormLabel><FormControl><Input type="number" placeholder="ex: 2023" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={manualForm.control} name="licensePlate" render={({ field }) => (<FormItem><FormLabel>Plaque d'immatriculation</FormLabel><FormControl><Input placeholder="ex: AB-123-CD" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={manualForm.control} name="licensePlate" render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Plaque d'immatriculation</FormLabel>
+                            <FormControl>
+                                <InputMask 
+                                    mask="XX-NNN-XX"
+                                    placeholder="AA-123-BB"
+                                    {...field}
+                                />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )} />
                   </div>
                 </>
               )}
